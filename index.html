@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Route | Authentic Indian Cuisine</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+      
+<nav>
+
+    <div class="logo">SPICE ROUTE</div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="order-btn" onclick="orderOnWhatsApp('General Inquiry')">
+        Order Now
+    </button>
+
+</nav>
+
+    </header>
+
+    <main>
+
+        <section id="home">
+            <h1>Experience the Taste of India</h1>
+            <p>Authentic flavours. Fresh ingredients. Unforgettable food.</p>
+            <button onclick="scrollToMenu()">Explore Menu</button>
+        </section>
+
+       
+<section id="menu" class="menu-section">
+
+    <div class="menu-heading">
+        <span class="section-tag">OUR SPECIALITIES</span>
+        <h2>Signature Dishes</h2>
+        <p>Crafted with passion. Served with love.</p>
+    </div>
+
+    <div class="menu-container">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?auto=format&fit=crop&w=800&q=80"
+                 alt="Chicken biryani">
+
+            <div class="food-info">
+                <h3>Chicken Biryani</h3>
+                <p>Fragrant basmati rice cooked with spices and tender chicken.</p>
+
+                <div class="food-bottom">
+                    <span class="price">₹249</span>
+                    <button class="food-order-btn"
+        onclick="orderOnWhatsApp('Chicken Biryani')">
+    Order Now
+</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1567188040759-fb8a8f7d4a56?auto=format&fit=crop&w=800&q=80"
+                 alt="Paneer tikka">
+
+            <div class="food-info">
+                <h3>Paneer Tikka</h3>
+                <p>Char-grilled paneer with a rich blend of Indian spices.</p>
+
+                <div class="food-bottom">
+                    <span class="price">₹199</span>
+                    <button class="food-order-btn"
+        onclick="orderOnWhatsApp('Paneer Tikka')">
+    Order Now
+</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
+                 alt="Butter chicken">
+
+            <div class="food-info">
+                <h3>Butter Chicken</h3>
+                <p>Creamy tomato gravy with succulent chicken and aromatic spices.</p>
+
+                <div class="food-bottom">
+                    <span class="price">₹299</span>
+                  <button class="food-order-btn"
+        onclick="orderOnWhatsApp('Butter Chicken')">
+    Order Now
+</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=800&q=80"
+                 alt="Garlic naan">
+
+            <div class="food-info">
+                <h3>Garlic Naan</h3>
+                <p>Soft naan bread topped with butter and fresh garlic.</p>
+
+                <div class="food-bottom">
+                    <span class="price">₹69</span>
+                    <button class="food-order-btn"
+        onclick="orderOnWhatsApp('Garlic Naan')">
+    Order Now
+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+      
+<section id="about" class="about-section">
+
+    <div class="about-container">
+
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=80"
+                 alt="Restaurant dining atmosphere">
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">OUR STORY</span>
+
+            <h2>A passion for authentic flavours</h2>
+
+            <p>
+                At Spice Route, food is more than just a meal.
+                It's an experience that brings people together.
+            </p>
+
+            <p>
+                From carefully selected ingredients to traditional
+                recipes and aromatic spices, every dish is prepared
+                with care, passion and love.
+            </p>
+
+            <button class="about-btn" onclick="scrollToMenu()">
+    Discover Our Menu
+</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+       
+<section id="contact" class="contact-section">
+
+    <div class="contact-heading">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2>Visit Us Today</h2>
+        <p>Good food, great moments, and warm hospitality.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <h3>📍 Our Location</h3>
+            <p>MG Road, Bengaluru, Karnataka</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📞 Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>🕒 Opening Hours</h3>
+            <p>Every day · 11 AM – 11 PM</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+<a
+    href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20place%20an%20order."
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Order through WhatsApp">
+
+    <span>☏</span>
+    Order on WhatsApp
+
+</a>
+    <footer>
+        <p>© 2026 Spice Route. All rights reserved.</p>
+    </footer>
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
