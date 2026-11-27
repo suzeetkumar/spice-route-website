@@ -5,7 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spice Route | Authentic Indian Cuisine</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3170/3170733.png">
+    <meta name="description" content="Discover delicious Indian cuisine at Spice Route. Explore chicken biryani, paneer tikka, butter chicken, and fresh garlic naan.">
+    <meta property="og:title" content="Spice Route | Authentic Indian Cuisine">
 
+<meta property="og:description" content="Explore delicious biryani, paneer tikka, butter chicken, and fresh naan at Spice Route.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="https://images.unsplash.com/photo-1633945274405-b6c8069047b0">
+
+<meta property="og:url" content="https://spice-route-website-three.vercel.app">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,6 +35,9 @@
         <li><a href="#menu">Menu</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="#cart-section" class="cart-nav-link">
+              Cart (<span id="cart-count">0</span>)
+           </a></li>
     </ul>
 
     <button class="order-btn" onclick="orderOnWhatsApp('General Inquiry')">
@@ -39,11 +52,28 @@
 
         <section id="home">
             <h1>Experience the Taste of India</h1>
-            <p>Authentic flavours. Fresh ingredients. Unforgettable food.</p>
+            <p>A Journey Through Authentic Indian Flavours</p>
             <button onclick="scrollToMenu()">Explore Menu</button>
         </section>
 
-       
+       <section class="promo-banner">
+
+    <div class="promo-content">
+        <span class="promo-tag">LIMITED TIME OFFER</span>
+
+        <h2>Enjoy 20% OFF Your First Order</h2>
+
+        <p>Discover your favourite Indian flavours and make your first order extra special.</p>
+        <div class="promo-code">
+    <span>Use Code: <strong>SPICE20</strong></span>
+
+    <button onclick="copyPromoCode()">Copy Code</button>
+</div>
+        <button onclick="scrollToMenu()">Order Now</button>
+    </div>
+
+</section>
+
 <section id="menu" class="menu-section">
 
     <div class="menu-heading">
@@ -51,79 +81,83 @@
         <h2>Signature Dishes</h2>
         <p>Crafted with passion. Served with love.</p>
     </div>
+    <div class="menu-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="veg">Vegetarian</button>
+    <button class="filter-btn" data-filter="non-veg">Non-Vegetarian</button>
+</div>
 
     <div class="menu-container">
 
-        <div class="food-card">
-            <img src="https://images.unsplash.com/photo-1563379091339-03246963d96a?auto=format&fit=crop&w=800&q=80"
-                 alt="Chicken biryani">
+        <div class="food-card non-veg">
+            <img
+    src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0"
+    alt="Chicken biryani served with aromatic spices"
+    class="food-image">
 
             <div class="food-info">
                 <h3>Chicken Biryani</h3>
-                <p>Fragrant basmati rice cooked with spices and tender chicken.</p>
+                <p>Aromatic basmati rice layered with tender chicken, fragrant spices, and authentic biryani flavours.</p>
 
                 <div class="food-bottom">
                     <span class="price">₹249</span>
-                    <button class="food-order-btn"
-        onclick="orderOnWhatsApp('Chicken Biryani')">
-    Order Now
-</button>
+                 <button onclick="addToCart('Chicken Biryani', 249)">
+    Add to Cart
+</button>   
                 </div>
             </div>
         </div>
 
 
-        <div class="food-card">
-            <img src="https://images.unsplash.com/photo-1567188040759-fb8a8f7d4a56?auto=format&fit=crop&w=800&q=80"
-                 alt="Paneer tikka">
+        <div class="food-card veg">
+            <img 
+            src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8"
+                 alt="Grilled paneer tikka with Indian spices">
 
             <div class="food-info">
                 <h3>Paneer Tikka</h3>
-                <p>Char-grilled paneer with a rich blend of Indian spices.</p>
+                <p>Soft paneer marinated in Indian spices and grilled to perfection for a smoky, flavourful bite.</p>
 
                 <div class="food-bottom">
                     <span class="price">₹199</span>
-                    <button class="food-order-btn"
-        onclick="orderOnWhatsApp('Paneer Tikka')">
-    Order Now
+                    <button onclick="addToCart('Paneer Tikka', 199)">
+    Add to Cart
 </button>
-                </div>
+                </div>  
             </div>
         </div>
 
 
-        <div class="food-card">
+        <div class="food-card non-veg">
             <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
-                 alt="Butter chicken">
+                 alt="Butter chicken served in a creamy tomato gravy">
 
             <div class="food-info">
                 <h3>Butter Chicken</h3>
-                <p>Creamy tomato gravy with succulent chicken and aromatic spices.</p>
+                <p>Tender chicken cooked in a rich, creamy tomato gravy with a delicious blend of Indian spices.</p>
 
                 <div class="food-bottom">
                     <span class="price">₹299</span>
-                  <button class="food-order-btn"
-        onclick="orderOnWhatsApp('Butter Chicken')">
-    Order Now
+                  <button onclick="addToCart('Butter Chicken', 299)">
+    Add to Cart
 </button>
                 </div>
             </div>
         </div>
 
 
-        <div class="food-card">
+        <div class="food-card veg">
             <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=800&q=80"
-                 alt="Garlic naan">
+                 alt="Freshly baked garlic naan bread">
 
             <div class="food-info">
                 <h3>Garlic Naan</h3>
-                <p>Soft naan bread topped with butter and fresh garlic.</p>
+                <p>Soft, freshly baked naan topped with aromatic garlic and butter.</p>
 
                 <div class="food-bottom">
                     <span class="price">₹69</span>
-                    <button class="food-order-btn"
-        onclick="orderOnWhatsApp('Garlic Naan')">
-    Order Now
+                   <button onclick="addToCart('Garlic Naan', 69)">
+    Add to Cart
 </button>
                 </div>
             </div>
@@ -151,8 +185,11 @@
             <h2>A passion for authentic flavours</h2>
 
             <p>
-                At Spice Route, food is more than just a meal.
-                It's an experience that brings people together.
+                At Spice Route, we believe every meal should be an experience worth
+                remembering. Inspired by India's rich culinary heritage, we bring 
+                together authentic spices, traditional recipes, and fresh ingredients
+                to create flavours that feel like home. Whether you're enjoying a meal
+                with family or catching up with friends, we're here to make every moment special.
             </p>
 
             <p>
@@ -171,15 +208,52 @@
 
 </section>
 
+<section class="restaurant-highlights">
+    <div class="highlight">
+        <h3>🍽️ Freshly Prepared</h3>
+        <p>Every dish is prepared with care using quality ingredients.</p>
+    </div>
 
+    <div class="highlight">
+        <h3>🌶️ Authentic Flavours</h3>
+        <p>Experience the rich taste of traditional Indian spices.</p>
+    </div>
+
+    <div class="highlight">
+        <h3>👨‍👩‍👧‍👦 Made for Everyone</h3>
+        <p>A welcoming place to enjoy delicious food with family and friends.</p>
+    </div>
+
+    <div class="highlight">
+        <h3>🛵 Easy Ordering</h3>
+        <p>Order your favourite dishes conveniently through WhatsApp.</p>
+    </div>
+</section>
+
+<section class="opening-hours">
+    <h2>Opening Hours</h2>
+    <p>Visit us and enjoy authentic Indian flavours every day.</p>
+
+    <div class="hours-container">
+        <div>
+            <span>Monday - Sunday</span>
+            <span>11:00 AM - 11:00 PM</span>
+        </div>
+    </div>
+</section>
        
 <section id="contact" class="contact-section">
 
-    <div class="contact-heading">
-        <span class="section-tag">GET IN TOUCH</span>
-        <h2>Visit Us Today</h2>
-        <p>Good food, great moments, and warm hospitality.</p>
-    </div>
+   <div class="contact-heading">
+    <span class="section-tag">GET IN TOUCH</span>
+
+    <h2>Come Hungry. Leave Happy.</h2>
+
+    <p class="contact-subtitle">
+        Craving something delicious? Visit us, place an order,
+        or get in touch with our team.
+    </p>
+</div>
 
     <div class="contact-container">
 
@@ -199,11 +273,157 @@
         </div>
 
     </div>
+    <div class="map-container">
+
+        <a
+    href="https://www.google.com/maps/dir/?api=1&destination=Mahatma+Gandhi+Road+Bengaluru"
+    target="_blank"
+    class="directions-btn">
+    Get Directions
+</a>
+<a href="tel:+919876543210" class="call-btn">
+    Call Now
+</a>
+<a
+    href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20restaurant."
+    target="_blank"
+    class="whatsapp-contact-btn">
+    Chat on WhatsApp
+</a>
+
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9550948852584!2d77.60689307507654!3d12.97472398734063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1687393dbc13%3A0x8b70c8e652b73d9e!2sMahatma%20Gandhi%20Rd%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1795238170313!5m2!1sen!2sin"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+
+    </iframe>
+
+</div>
 
 </section>
 
 
+
     </main>
+    <!-- Shopping Cart Section -->
+
+<section id="cart-section">
+
+    <h2>Your Shopping Cart</h2>
+
+    <div id="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+    </div>
+
+<div class="cart-summary">
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+    <div class="promo-input">
+      <input type="text" id="promo-input" placeholder="Enter promo code">
+    <button onclick="applyPromoCode()">Apply</button>
+    <button onclick="removePromoCode()">Remove</button>
+</div>
+
+<p id="promo-message"></p>
+
+  <div class="customer-details">
+
+    <div class="delivery-heading">
+        <h3>Delivery Information</h3>
+        <p>Please enter your details to complete your order.</p>
+    </div>
+
+    <div class="delivery-fields">
+
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Full Name"
+            autocomplete="name">
+
+        <input
+            type="text"
+            id="customer-address"
+            placeholder="Complete Delivery Address"
+            autocomplete="street-address">
+
+        <input
+            type="tel"
+            id="customer-phone"
+            placeholder="10-digit Mobile Number"
+            autocomplete="tel">
+
+    </div>
+
+</div> 
+
+    <div class="cart-actions">
+        <button onclick="clearCart()" class="clear-cart-btn">Clear Cart</button>
+        
+      <button id="checkout-btn" onclick="checkoutWhatsApp()">
+       Order on WhatsApp
+      </button> 
+   
+    </div>
+</div>
+
+</section>
+
+<!-- Customer Reviews Section -->
+```html
+<section id="reviews">
+
+    <div class="reviews-header">
+        <h2>Customer Experience</h2>
+        <p>A glimpse of the experience we aim to deliver.</p>
+    </div>
+
+    <div class="reviews-container">
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+
+            <h3>Freshly Prepared</h3>
+
+            <p>
+                Every dish is prepared with care, bringing together
+                fresh ingredients and authentic flavours.
+            </p>
+
+            <h4>Our Promise</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+
+            <h3>Made With Love</h3>
+
+            <p>
+                From the first bite to the last, we want every meal
+                to feel special and memorable.
+            </p>
+
+            <h4>Our Philosophy</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+
+            <h3>Flavours Worth Sharing</h3>
+
+            <p>
+                Delicious food brings people together.
+                Every meal is an opportunity to create memories.
+            </p>
+
+            <h4>Our Goal</h4>
+        </div>
+
+    </div>
+
+</section>
+```
+
 <a
     href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20place%20an%20order."
     class="whatsapp-btn"
@@ -215,13 +435,37 @@
     Order on WhatsApp
 
 </a>
-    <footer>
-        <p>© 2026 Spice Route. All rights reserved.</p>
-    </footer>
+    
 
+<footer class="footer">
+    <h3>Spice Route</h3>
+    <p>Authentic Indian flavours, made with love.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p class="copyright">
+        &copy; 2026 Spice Route. All rights reserved.
+    </p>
+</footer>
 
 <script src="script.js"></script>
 
 
+
+
+
+
+<a href="https://wa.me/919876543210"
+   class="floating-whatsapp"
+   target="_blank"
+   title="Chat with us on WhatsApp">
+    💬
+</a>
+<button id="back-to-top" title="Back to top">↑</button>
 </body>
 </html>
